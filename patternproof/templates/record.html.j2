@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Self-audit record · {{ f.entity }}</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; color: #1d1d1f; line-height: 1.5; }
+.status { display: inline-block; padding: 4px 12px; border-radius: 12px; color: #fff; font-weight: 700; }
+.Current { background: #0a7d3b; } .Changes-detected { background: #c96a00; } .Expired, .Withdrawn { background: #666; }
+table { border-collapse: collapse; width: 100%; } td { padding: 6px 4px; border-bottom: 1px solid #eee; vertical-align: top; }
+footer { margin-top: 32px; font-size: 12px; color: #555; } code { word-break: break-all; font-size: 11px; }
+</style></head>
+<body>
+<h1>Self-audit on record</h1>
+<p><b>{{ f.entity }}</b> · record {{ f.record_id }} · <span class="status {{ f.status|replace(' ', '-') }}">{{ f.status }}</span></p>
+<p>This page records facts about the self-audit that {{ f.entity }} carried out using PatternProof. It is not a statement
+by PatternProof about whether the platform meets any law. The entity issued and signed its own self-audit certificate.</p>
+<table>
+<tr><td>Journeys checked</td><td>{% for j in f.journeys %}{{ j.name }} ({{ j.site }})<br>{% endfor %}</td></tr>
+<tr><td>Dates checked</td><td>{{ f.checked_dates|join(', ') }}</td></tr>
+<tr><td>Observations recorded</td><td>{{ f.counts.observations }} (Critical {{ f.counts.by_severity.Critical }}, Major {{ f.counts.by_severity.Major }}, Minor {{ f.counts.by_severity.Minor }})</td></tr>
+<tr><td>Changed by the entity and re-tested</td><td>{{ f.counts.fixed_and_retested }}</td></tr>
+<tr><td>Minor observations kept by the entity, with written reasons</td><td>{{ f.counts.client_accepted }}</td></tr>
+<tr><td>Entity's certificate signed</td><td>{{ f.certificate_signed }}</td></tr>
+<tr><td>Monitoring</td><td>{{ f.monitoring }}</td></tr>
+<tr><td>Published</td><td>{{ f.published_at }}</td></tr>
+<tr><td>Next yearly self-audit due</td><td>{{ f.expires_at }}</td></tr>
+<tr><td>Methodology</td><td>{{ f.methodology_version }}</td></tr>
+</table>
+<footer>
+<p>Signed by PatternProof with Ed25519, key <code>{{ key_id }}</code>. Public key: <code>{{ public_key }}</code></p>
+<p>Signature: <code>{{ signature }}</code></p>
+<p>Verify: <code>pp verify-record record.json</code></p>
+</footer>
+</body></html>

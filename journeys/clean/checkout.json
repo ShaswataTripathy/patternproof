@@ -1,0 +1,16 @@
+{
+  "name": "checkout",
+  "description": "Product page to payment page. No payment is made.",
+  "site": "{shop}/clean/",
+  "expected_items": ["Cotton T-shirt"],
+  "sessions": 2,
+  "steps": [
+    {"action": "goto", "url": "index.html", "label": "Product page"},
+    {"action": "click", "selector": "#decline-newsletter", "label": "Decline newsletter offer"},
+    {"action": "click", "selector": "#add-to-cart", "label": "Add to cart"},
+    {"action": "click", "selector": "#checkout", "label": "Proceed to checkout"},
+    {"action": "fill", "selector": "#name", "value": "Test Buyer", "label": "Enter name"},
+    {"action": "fill", "selector": "#pin", "value": "560001", "label": "Enter PIN code"},
+    {"action": "click", "selector": "#to-payment", "label": "Continue to payment"}
+  ]
+}

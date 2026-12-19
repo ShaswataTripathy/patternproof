@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Self-audit certificate · {{ entity }}</title>
+<style>
+body { font-family: Georgia, serif; max-width: 760px; margin: 40px auto; padding: 0 24px; line-height: 1.6; color: #111; }
+.notice { font-family: system-ui, sans-serif; background: #fff3cd; border: 1px solid #e0c36a; padding: 10px 14px; border-radius: 6px; font-size: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; } td { padding: 4px 6px; border-bottom: 1px solid #ddd; }
+.sign { margin-top: 48px; } .line { border-bottom: 1px solid #000; width: 320px; height: 28px; }
+</style></head>
+<body>
+<div class="notice">DRAFT TEMPLATE. This wording has not had a legal review. Have your own lawyer review it before anyone signs. PatternProof does not sign this document. The entity may edit it before signing.</div>
+
+<h1>Annual self-audit certificate</h1>
+<p><b>{{ entity }}</b> has conducted its annual self-audit under Rule 4(15) of the Consumer Protection (E-Commerce) Rules, 2020,
+as amended in 2026, to identify dark patterns described in the Guidelines for Prevention and Regulation of Dark Patterns, 2023,
+on the platforms and user journeys listed below, on the dates listed below.</p>
+
+<p>The self-audit was prepared using PatternProof, with review by {{ reviewers }}. All 13 patterns in the Guidelines were
+checked. Every Critical or Major observation was changed and re-tested, and none remained at the last check.</p>
+
+<table>
+<tr><td>Journeys checked</td><td>{% for j in journeys %}{{ j.name }} ({{ j.site }})<br>{% endfor %}</td></tr>
+<tr><td>Dates checked</td><td>{{ checked_dates }}</td></tr>
+<tr><td>Observations recorded</td><td>{{ counts.observations }} (Critical {{ counts.by_severity.Critical }}, Major {{ counts.by_severity.Major }}, Minor {{ counts.by_severity.Minor }})</td></tr>
+<tr><td>Changed and re-tested</td><td>{{ counts.fixed_and_retested }}</td></tr>
+<tr><td>Minor observations kept by the entity, with written reasons</td><td>{{ counts.client_accepted }}</td></tr>
+<tr><td>Methodology</td><td>{{ methodology_version }}</td></tr>
+<tr><td>Evidence reference</td><td><code>{{ ledger_head }}</code></td></tr>
+</table>
+
+<div class="sign">
+<p>Signed for and on behalf of {{ entity }} by its authorised signatory:</p>
+<div class="line"></div><p>Name: {{ signatory_name or '________________' }} · Designation: {{ signatory_role or '________________' }}</p>
+<p>Date: ________________ · Signed by Aadhaar eSign or DSC through the e-sign provider.</p>
+</div>
+</body></html>

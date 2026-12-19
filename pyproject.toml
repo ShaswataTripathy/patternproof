@@ -1,0 +1,32 @@
+[project]
+name = "patternproof"
+version = "0.2.0"
+description = "Check your own shopping site for dark patterns: evidence capture, detection, review and re-test"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = [
+  "playwright>=1.48",
+  "jinja2>=3.1",
+  "cryptography>=43",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+llm = ["anthropic>=2.21"]
+
+[project.scripts]
+pp = "patternproof.cli:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["patternproof*"]
+
+[tool.setuptools.package-data]
+patternproof = ["templates/*.j2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

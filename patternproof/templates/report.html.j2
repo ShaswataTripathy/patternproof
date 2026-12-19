@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Observations report · {{ entity }}</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 960px; margin: 32px auto; padding: 0 20px; color: #1d1d1f; line-height: 1.45; }
+h1 { margin-bottom: 4px; } .muted { color: #666; font-size: 13px; }
+.draft { background: #fff3cd; border: 1px solid #e0c36a; padding: 10px 14px; border-radius: 6px; margin: 16px 0; font-weight: 600; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 20px; font-size: 14px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e5e5e5; vertical-align: top; }
+.obs { border: 1px solid #ddd; border-radius: 8px; padding: 14px 18px; margin: 16px 0; page-break-inside: avoid; }
+.sev { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 700; color: #fff; }
+.Critical { background: #b00020; } .Major { background: #c96a00; } .Minor { background: #5f6b7a; }
+.status { font-size: 12px; color: #444; margin-left: 8px; }
+.shots { display: flex; gap: 10px; flex-wrap: wrap; } .shots a img { width: 280px; border: 1px solid #ccc; }
+footer { margin-top: 40px; font-size: 12px; color: #555; border-top: 1px solid #ddd; padding-top: 12px; }
+code { font-size: 12px; word-break: break-all; }
+</style></head>
+<body>
+<h1>Observations report</h1>
+<div class="muted">{{ entity }} · run {{ run }} · generated {{ generated_at }} · methodology {{ methodology_version }}</div>
+{% if draft %}<div class="draft">DRAFT. Contains machine-detected candidates that a named reviewer has not yet decided. Not for the client.</div>{% endif %}
+
+<h2>Scope</h2>
+<table><tr><th>Journey</th><th>Start URL</th><th>Sessions</th><th>Steps</th><th>Description</th></tr>
+{% for j in journeys %}<tr><td>{{ j.name }}</td><td>{{ j.site }}</td><td>{{ j.sessions }}</td><td>{{ j.steps|length }}</td><td>{{ j.description }}</td></tr>{% endfor %}
+</table>
+{% if capture_errors %}<p><b>Capture problems:</b> {{ capture_errors|join('; ') }}</p>{% endif %}
+
+<h2>Summary</h2>
+<table><tr><th>Severity</th><th>Observations</th></tr>
+{% for s, n in summary.items() %}<tr><td><span class="sev {{ s }}">{{ s }}</span></td><td>{{ n }}</td></tr>{% endfor %}
+</table>
+<p class="muted">Critical: closely matches a pattern described in the Guidelines. Major: may match; needs a client decision. Minor: best-practice gap.</p>
+
+<h2>Coverage</h2>
+{% if untested %}<p><b>Not checked yet:</b> {{ untested|join(', ') }}. Having no observation for these does not mean they are absent.</p>
+{% else %}<p>All 13 patterns in the Guidelines were checked, by the tool or by a reviewer.</p>{% endif %}
+{% if manual_checks %}<table><tr><th>Manual check</th><th>Result</th><th>Reviewer</th><th>Note</th></tr>
+{% for c in manual_checks %}<tr><td>{{ c.name }}</td><td>{{ c.result }}</td><td>{{ c.reviewer }}</td><td>{{ c.reason }}</td></tr>{% endfor %}</table>{% endif %}
+
+<h2>Observations</h2>
+{% for f in findings %}
+<div class="obs">
+  <div><span class="sev {{ f.severity }}">{{ f.severity }}</span> <b>{{ f.id }} · {{ f.pattern_name }}</b>
+    <span class="status">{{ f.status_text }}</span></div>
+  <h3 style="margin:8px 0">{{ f.title }}</h3>
+  <p>{{ f.detail }}</p>
+  <p class="muted">Reference: {{ f.guideline_ref }} · detector {{ f.detector }} {{ f.detector_version }} · confidence {{ f.confidence }}</p>
+  {% if f.review %}<p class="muted">Reviewer {{ f.review.reviewer }}: {{ f.review.decision }}. {{ f.review.reason }}</p>{% endif %}
+  {% if f.client_decision %}<p class="muted">Client ({{ f.client_decision.by }}): {{ f.client_decision.decision }}. {{ f.client_decision.reason }}</p>{% endif %}
+  {% if f.retest %}<p class="muted">Re-test {{ f.retest.run }}: {{ f.retest.result }}{% if f.retest.note %}. {{ f.retest.note }}{% endif %}</p>{% endif %}
+  <p><b>General fix suggestion:</b> {{ f.fix }}</p>
+  <div class="shots">{% for e in f.evidence %}<a href="{{ e.screenshot }}"><img src="{{ e.screenshot }}" alt="{{ e.step_label }}"><br><span class="muted">{{ e.journey }} · session {{ e.session }} · step {{ e.step }}: {{ e.step_label }}</span></a>{% endfor %}</div>
+</div>
+{% else %}<p>No observations.</p>{% endfor %}
+
+<footer>
+<p><b>What this report is.</b> It records observations made by PatternProof's capture tools and reviewer against the
+Guidelines for Prevention and Regulation of Dark Patterns, 2023, for the journeys and dates listed above only.
+It is not a legal opinion and does not state whether the site meets any law. The entity decides how to treat each
+observation, and the entity alone signs its self-audit certificate under Rule 4(15).</p>
+<p>Evidence ledger head: <code>{{ ledger_head }}</code>. Every screenshot, page copy and network log listed in
+<code>ledger.json</code> is hashed and chained; run <code>pp verify</code> to check it.</p>
+</footer>
+</body></html>

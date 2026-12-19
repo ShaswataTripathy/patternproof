@@ -1,0 +1,14 @@
+{
+  "name": "subscription",
+  "description": "Start a Plus free trial, then try to cancel it.",
+  "site": "{shop}/dark/",
+  "sessions": 1,
+  "steps": [
+    {"action": "goto", "url": "plus.html", "label": "Plus page", "phase": "subscribe"},
+    {"action": "click", "selector": "#start-trial", "label": "Start free trial", "phase": "subscribe"},
+    {"action": "click", "selector": "#manage", "label": "Manage membership", "phase": "cancel"},
+    {"action": "click", "selector": "#next", "label": "Continue (reason survey)", "phase": "cancel"},
+    {"action": "click", "selector": "#next", "label": "Continue (retention offer)", "phase": "cancel"},
+    {"action": "click", "selector": "#next", "label": "Continue (are you sure)", "phase": "cancel"}
+  ]
+}

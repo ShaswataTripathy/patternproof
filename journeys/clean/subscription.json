@@ -1,0 +1,12 @@
+{
+  "name": "subscription",
+  "description": "Start a Plus free trial, then try to cancel it.",
+  "site": "{shop}/clean/",
+  "sessions": 1,
+  "steps": [
+    {"action": "goto", "url": "plus.html", "label": "Plus page", "phase": "subscribe"},
+    {"action": "click", "selector": "#start-trial", "label": "Start free trial", "phase": "subscribe"},
+    {"action": "click", "selector": "#cancel", "label": "Cancel membership", "phase": "cancel"},
+    {"action": "click", "selector": "#confirm-cancel", "label": "Confirm cancellation", "phase": "cancel"}
+  ]
+}
